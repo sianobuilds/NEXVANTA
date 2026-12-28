@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: nexvanta-control
+    runtime: node
+    plan: starter
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 24.21.0
+    disk:
+      name: nexvanta-data
+      mountPath: /opt/render/project/src/data
+      sizeGB: 1
